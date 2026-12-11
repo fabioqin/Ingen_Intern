@@ -14,12 +14,6 @@ I scored all 144 heads on 64 sequences. Each sequence had eight distinct token I
 
 On 64 new sequences, I replaced the 64 values from L5H5 at the last position before the attention output projection. The mean came from the first 64 sequences at the same position. The target was E.
 
-| Head output | Mean cross-entropy (nats) | Correct next token |
-|---|---:|---:|
-| Original | 1.163453 | 62/64 |
-| Zero | 1.297692 | 62/64 |
-| Mean | 1.279810 | 62/64 |
-
 L5H5 is an induction candidate. The repeat distance was fixed at eight tokens. A head that looks back seven positions could score well here.
 
 ## Logit lens
@@ -29,8 +23,6 @@ I used “The capital of {country} is” for [50 countries](W04_Instrumentation/
 ![Median rank and top 1 and top 10 counts across 12 blocks](W04_Logit_Lens_Figures/recall.png)
 
 The target ranked first on 20 prompts at block 10 and four at block 11. For France, Paris moved from rank 52 at block 8 to 2, 2 and 5. The untuned lens uses the final readout at every block. Early scores depend on how well that readout fits each block.
-
-[Per-prompt ranks](W04_Logit_Lens_Figures/ranks.csv)
 
 ## Reproduce
 
