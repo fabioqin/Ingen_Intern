@@ -9,6 +9,4 @@
 
 ## Phase B
 
-Test induction heads on repeated sequences of different lengths. Compare the loss after removing each candidate head with the loss after removing a control head.
-
-Supervisor signature and date pending.
+Test compare the loss after removing each candidate head with the loss after removing a control head.
