@@ -21,6 +21,7 @@ class Attention(nn.Module):
         if cfg.width % cfg.heads:
             raise ValueError("width must be divisible by heads")
         self.heads = cfg.heads
+        self.softmax = nn.Softmax(dim=-1)
         self.c_attn = nn.Linear(cfg.width, 3 * cfg.width)
         self.c_proj = nn.Linear(cfg.width, cfg.width)
 
@@ -33,7 +34,7 @@ class Attention(nn.Module):
         )
         scores = (q @ k.transpose(-1, -2)) / math.sqrt(head_width)
         future = torch.ones(length, length, dtype=torch.bool, device=x.device).triu(1)
-        weights = scores.masked_fill(future, float("-inf")).softmax(dim=-1)
+        weights = self.softmax(scores.masked_fill(future, float("-inf")))
         mix = (weights @ v).transpose(1, 2).reshape(batch, length, width)
         return self.c_proj(mix)
 

@@ -1,10 +1,12 @@
-name: Week 3 GPT-2 check
+name: GPT-2 checks
 on:
   push:
     paths:
       - 'Week_03/W03_MinGPT/**'
       - 'tests/test_w03_gpt.py'
       - '.github/workflows/week03.yml'
+      - 'Week_04/W04_Instrumentation/**'
+      - 'tests/test_w04_hooks.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +22,8 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - run: uv pip install transformers==4.48.3
-      - run: .venv/bin/python -m pytest -qs tests/test_w03_gpt.py
+      - run: .venv/bin/python -m pytest -qs tests/test_w03_gpt.py tests/test_w04_hooks.py
       - run: .venv/bin/python -m Week_03.W03_MinGPT.train
       - run: .venv/bin/python -m Week_03.W03_MinGPT.compare
+      - run: .venv/bin/python -m Week_04.W04_Instrumentation.study
+      - run: .venv/bin/python -m Week_04.W04_Instrumentation.plot
